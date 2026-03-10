@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON — High-end Furniture & Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f9f6f1;
+    --warm: #f2ede4;
+    --stone: #e4ddd2;
+    --stone-dark: #c8bfb2;
+    --bark: #3d3028;
+    --bark-light: #6b5c4e;
+    --clay: #b07050;
+    --sage: #6e8060;
+    --text: #3d3028;
+    --text-mid: #7a6e64;
+    --text-light: #a09488;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    background: rgba(249,246,241,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--stone);
+    height: 72px;
+  }
+
+  .nav-logo {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--bark);
+    text-decoration: none;
+  }
+
+  .nav-center {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-center a {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-center a:hover { color: var(--bark); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-right a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-mid);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-right a:hover { color: var(--bark); }
+  .nav-bag {
+    background: var(--bark);
+    color: var(--cream) !important;
+    padding: 10px 18px;
+    font-size: 10px !important;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    padding-top: 72px;
+    background: var(--warm);
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .hero-season {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .season-line { width: 40px; height: 1px; background: var(--clay); }
+  .season-text {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(48px, 5.5vw, 80px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--bark);
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--clay);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-mid);
+    max-width: 360px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-filled {
+    background: var(--bark);
+    color: var(--cream);
+    padding: 16px 36px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-filled::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--clay);
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .btn-filled:hover::after { transform: translateY(0); }
+  .btn-filled span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--bark);
+    padding: 16px 36px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    border: 1px solid var(--stone-dark);
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--bark); background: var(--bark); color: var(--cream); }
+
+  .hero-features {
+    display: flex;
+    gap: 32px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--stone);
+  }
+  .hero-feat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-mid);
+    letter-spacing: 0.5px;
+  }
+  .feat-icon { font-size: 20px; }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-main-image {
+    position: absolute;
+    inset: 0;
+    background: var(--stone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 200px;
+  }
+
+  .hero-overlay-card {
+    position: absolute;
+    bottom: 48px;
+    left: -24px;
+    background: var(--cream);
+    padding: 24px 28px;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(61,48,40,0.15);
+    width: 220px;
+  }
+  .overlay-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
+  .overlay-name { font-family: 'Libre Baskerville', serif; font-size: 16px; color: var(--bark); margin-bottom: 4px; }
+  .overlay-price { font-size: 18px; color: var(--clay); font-weight: 400; }
+
+  .hero-badge {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    width: 80px; height: 80px;
+    background: var(--clay);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 1.4;
+    font-weight: 400;
+    animation: spinBadge 12s linear infinite;
+  }
+  @keyframes spinBadge {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Rooms section */
+  .rooms-section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .label-dash { width: 20px; height: 1px; background: var(--clay); }
+
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 400;
+    color: var(--bark);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .section-title em { font-style: italic; color: var(--clay); }
+
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .room-card {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .room-img {
+    aspect-ratio: 3/4;
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+  }
+  .room-card:hover .room-img { transform: scale(1.04); }
+
+  .room-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background: linear-gradient(to top, rgba(61,48,40,0.7), transparent);
+    color: var(--cream);
+  }
+  .room-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .room-count { font-size: 12px; color: rgba(249,246,241,0.6); letter-spacing: 1px; }
+
+  /* Products */
+  .products-section { padding: 0 60px 100px; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .view-link {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--bark);
+    padding-bottom: 2px;
+    transition: all 0.3s;
+  }
+  .view-link:hover { color: var(--clay); border-color: var(--clay); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .product-card { position: relative; }
+
+  .product-img {
+    aspect-ratio: 1;
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-card:hover .product-img { transform: scale(1.02); }
+
+  .product-actions {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(8px);
+  }
+  .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+
+  .action-btn {
+    background: var(--cream);
+    color: var(--bark);
+    border: none;
+    padding: 10px 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .action-btn.primary { background: var(--bark); color: var(--cream); }
+  .action-btn:hover { background: var(--clay); color: var(--cream); }
+
+  .prod-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--clay);
+    color: var(--cream);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    z-index: 2;
+  }
+  .prod-tag.new { background: var(--sage); }
+
+  .product-info {}
+  .product-material {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .product-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--bark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .product-price-row { display: flex; justify-content: space-between; align-items: center; }
+  .product-price {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--clay);
+  }
+  .product-price del { font-size: 14px; color: var(--text-light); margin-right: 6px; }
+  .wishlist {
+    width: 34px; height: 34px;
+    border: 1px solid var(--stone-dark);
+    background: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: var(--text-mid);
+  }
+  .wishlist:hover { background: var(--clay); border-color: var(--clay); color: white; }
+
+  /* Story Section */
+  .story-section {
+    background: var(--bark);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .story-content {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .story-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 24px;
+  }
+
+  .story-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(42px, 4vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+  .story-title em { font-style: italic; color: rgba(249,246,241,0.5); }
+
+  .story-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(249,246,241,0.6);
+    max-width: 380px;
+    margin-bottom: 40px;
+  }
+
+  .story-link {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: gap 0.3s, color 0.3s;
+    align-self: flex-start;
+    border-bottom: 1px solid rgba(249,246,241,0.3);
+    padding-bottom: 4px;
+  }
+  .story-link:hover { gap: 20px; color: var(--clay); border-color: var(--clay); }
+
+  .story-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+  }
+  .story-img {
+    background: rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    transition: background 0.4s;
+  }
+  .story-img:hover { background: rgba(255,255,255,0.07); }
+  .story-img.tall { grid-row: span 2; font-size: 100px; }
+
+  /* Materials section */
+  .materials-section {
+    padding: 100px 60px;
+    text-align: center;
+  }
+
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--stone);
+    margin-top: 56px;
+  }
+
+  .material-item {
+    background: var(--cream);
+    padding: 48px 24px;
+    text-align: center;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .material-item:hover { background: var(--warm); }
+  .material-swatch {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .material-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    color: var(--bark);
+    margin-bottom: 4px;
+  }
+  .material-origin { font-size: 11px; color: var(--text-light); letter-spacing: 1px; }
+
+  /* Footer */
+  footer {
+    background: var(--warm);
+    border-top: 1px solid var(--stone);
+    padding: 80px 60px 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 64px;
+  }
+  .footer-brand {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--bark);
+    margin-bottom: 16px;
+  }
+  .footer-about { font-size: 14px; color: var(--text-mid); line-height: 1.8; max-width: 240px; }
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 14px;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--bark); }
+  .footer-bottom {
+    border-top: 1px solid var(--stone);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: var(--text-light); }
+
+  .appear {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .appear.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    nav { padding: 0 24px; }
+    .nav-center { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 60vw; min-height: 320px; }
+    .hero-left { padding: 48px 24px; }
+    .rooms-section, .products-section { padding: 60px 24px; }
+    .rooms-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .story-section { grid-template-columns: 1fr; }
+    .story-visual { display: none; }
+    .story-content { padding: 60px 24px; }
+    .materials-grid { grid-template-columns: repeat(3, 1fr); }
+    .materials-section { padding: 60px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    footer { padding: 48px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">Maison</a>
+  <ul class="nav-center">
+    <li><a href="#">Living</a></li>
+    <li><a href="#">Bedroom</a></li>
+    <li><a href="#">Dining</a></li>
+    <li><a href="#">Outdoor</a></li>
+    <li><a href="#">Lighting</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">Designers</a>
+    <a href="#">Services</a>
+    <a href="#" class="nav-bag">Bag (0)</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-season">
+      <span class="season-line"></span>
+      <span class="season-text">New Arrivals — 2025</span>
+    </div>
+    <h1 class="hero-title">
+      Living with<br>
+      <em>Intention</em>
+    </h1>
+    <p class="hero-desc">
+      Furniture for those who understand that a well-designed home 
+      isn't just beautiful — it shapes how you feel, think, and live.
+    </p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-filled"><span>Explore Collection</span></a>
+      <a href="#" class="btn-outline">Book a Consultation</a>
+    </div>
+    <div class="hero-features">
+      <div class="hero-feat">
+        <span class="feat-icon">🌿</span>
+        Sustainably Sourced
+      </div>
+      <div class="hero-feat">
+        <span class="feat-icon">🏺</span>
+        Handcrafted
+      </div>
+      <div class="hero-feat">
+        <span class="feat-icon">⚡</span>
+        10yr Guarantee
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-main-image">🛋️</div>
+    <div class="hero-overlay-card">
+      <div class="overlay-label">Featured Piece</div>
+      <div class="overlay-name">Alder Sofa — Oat</div>
+      <div class="overlay-price">$3,200</div>
+    </div>
+    <div class="hero-badge">New<br>Season<br>2025</div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="rooms-section appear">
+  <div class="section-label">
+    <span class="label-dash"></span>
+    Shop by Space
+  </div>
+  <h2 class="section-title">Design your <em>every room</em></h2>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <div class="room-img" style="background:linear-gradient(160deg,#f2ede4,#e4ddd2);">
+        🛋️
+        <div class="room-label">
+          <div class="room-name">Living Room</div>
+          <div class="room-count">148 pieces</div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img" style="background:linear-gradient(160deg,#e8e4dc,#dcd8d0);">
+        🛏️
+        <div class="room-label">
+          <div class="room-name">Bedroom</div>
+          <div class="room-count">96 pieces</div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img" style="background:linear-gradient(160deg,#e4e0d8,#d8d4cc);">
+        🍽️
+        <div class="room-label">
+          <div class="room-name">Dining</div>
+          <div class="room-count">72 pieces</div>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img" style="background:linear-gradient(160deg,#d8e0d4,#ccd8c8);">
+        🌿
+        <div class="room-label">
+          <div class="room-name">Outdoor</div>
+          <div class="room-count">54 pieces</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products-section appear">
+  <div class="section-header">
+    <div>
+      <div class="section-label" style="margin-bottom:12px;">
+        <span class="label-dash"></span>
+        Most Loved
+      </div>
+      <h2 class="section-title">Timeless <em>Pieces</em></h2>
+    </div>
+    <a href="#" class="view-link">View All →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#f2ede4,#e4ddd2);">
+        <span class="prod-tag new">New</span>
+        🛋️
+        <div class="product-actions">
+          <button class="action-btn">Wishlist</button>
+          <button class="action-btn primary">Add to Bag</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">Linen — Natural Oak</div>
+        <div class="product-name">Alder 3-Seater Sofa</div>
+        <div class="product-price-row">
+          <div class="product-price">$3,200</div>
+          <button class="wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#e8e4dc,#dcd8d0);">
+        <span class="prod-tag">20% Off</span>
+        🪑
+        <div class="product-actions">
+          <button class="action-btn">Wishlist</button>
+          <button class="action-btn primary">Add to Bag</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">Bouclé — Walnut</div>
+        <div class="product-name">Croft Armchair</div>
+        <div class="product-price-row">
+          <div class="product-price"><del>$1,400</del> $1,120</div>
+          <button class="wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(160deg,#e0dcd4,#d4d0c8);">
+        🪴
+        <div class="product-actions">
+          <button class="action-btn">Wishlist</button>
+          <button class="action-btn primary">Add to Bag</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">Ceramic — Rattan</div>
+        <div class="product-name">Grove Floor Lamp</div>
+        <div class="product-price-row">
+          <div class="product-price">$680</div>
+          <button class="wishlist">♡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="story-section">
+  <div class="story-content">
+    <div class="story-label">Our Philosophy</div>
+    <h2 class="story-title">
+      Made to<br>
+      <em>outlast</em><br>
+      trends.
+    </h2>
+    <p class="story-body">
+      We believe good furniture doesn't just fill space — it defines it. 
+      Every Maison piece is designed to age gracefully, built to last 
+      decades, and made with materials that honour the earth they came from.
+    </p>
+    <a href="#" class="story-link">Read Our Story →</a>
+  </div>
+  <div class="story-visual">
+    <div class="story-img tall">🏺</div>
+    <div class="story-img">🪵</div>
+    <div class="story-img">🌿</div>
+  </div>
+</section>
+
+<!-- Materials -->
+<section class="materials-section appear">
+  <div class="section-label" style="justify-content:center;">
+    <span class="label-dash"></span>
+    Responsibly Made
+    <span class="label-dash"></span>
+  </div>
+  <h2 class="section-title">Materials we <em>stand behind</em></h2>
+  <div class="materials-grid">
+    <div class="material-item">
+      <div class="material-swatch" style="background:#d4c0a0;">🪵</div>
+      <div class="material-name">Solid Oak</div>
+      <div class="material-origin">Sustainably Farmed — France</div>
+    </div>
+    <div class="material-item">
+      <div class="material-swatch" style="background:#c8d0c0;">🌿</div>
+      <div class="material-name">Natural Linen</div>
+      <div class="material-origin">OEKO-TEX Certified — Belgium</div>
+    </div>
+    <div class="material-item">
+      <div class="material-swatch" style="background:#c0b8b0;">🏺</div>
+      <div class="material-name">Hand-thrown Ceramic</div>
+      <div class="material-origin">Artisan Made — Portugal</div>
+    </div>
+    <div class="material-item">
+      <div class="material-swatch" style="background:#d8c8b8;">🐑</div>
+      <div class="material-name">Bouclé Wool</div>
+      <div class="material-origin">Ethical Farms — New Zealand</div>
+    </div>
+    <div class="material-item">
+      <div class="material-swatch" style="background:#d0c8c0;">🪨</div>
+      <div class="material-name">Travertine</div>
+      <div class="material-origin">Reclaimed — Italy</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Maison</div>
+      <p class="footer-about">Furniture crafted with intention, built to last a lifetime, and designed to tell your story.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Living Room</a></li>
+        <li><a href="#">Bedroom</a></li>
+        <li><a href="#">Dining</a></li>
+        <li><a href="#">Lighting</a></li>
+        <li><a href="#">Outdoor</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Interior Design</a></li>
+        <li><a href="#">White Glove Delivery</a></li>
+        <li><a href="#">Trade Programme</a></li>
+        <li><a href="#">Bespoke Orders</a></li>
+        <li><a href="#">Showrooms</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Designers</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Maison. All rights reserved.</div>
+    <div class="footer-copy">Shopify Demo · Built by Fatai A.</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.appear').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
